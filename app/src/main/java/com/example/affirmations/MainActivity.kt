@@ -1,6 +1,5 @@
 package com.example.affirmations
 
-import android.R
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -14,12 +13,12 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -62,6 +61,7 @@ fun AffirmationsApp() {
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding()
+            .navigationBarsPadding()
             .padding(
                 start = WindowInsets.safeDrawing.asPaddingValues()
                     .calculateStartPadding(layoutDirection),
@@ -69,20 +69,9 @@ fun AffirmationsApp() {
                     .calculateEndPadding(layoutDirection),
             )
     ) {
-        Column(
-
-        ) {
-            Text(
-                text = "Affirmations App",
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.headlineLarge,
-                modifier = Modifier
-                    .fillMaxWidth()
-            )
-            AffirmationsList(
-                affirmationList = Datasource().loadAffirmations(),
-            )
-        }
+        AffirmationsList(
+            affirmationList = Datasource().loadAffirmations(),
+        )
     }
 }
 
@@ -110,7 +99,16 @@ fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
 @Composable
 fun AffirmationsList(affirmationList: List<Affirmation>, modifier: Modifier = Modifier) {
     LazyColumn(modifier = modifier) {
-        items(affirmationList) { affirmation ->
+        itemsIndexed(affirmationList) { index, affirmation ->
+            if (index == 0) {
+                Text(
+                    text = "Affirmations App",
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.headlineLarge,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                )
+            }
             AffirmationCard(
                 affirmation = affirmation,
                 modifier = Modifier.padding(8.dp)
